@@ -1,281 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brahim Halali — AI & Data Analysis</title>
-  <meta name="description" content="Portfolio of Brahim Halali, AI & Data Analysis student in Casablanca. Python, SQL, Machine Learning and YOLO computer vision projects.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2338bdf8'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='%230b1120'>BH</text></svg>">
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111a2e;
-      --border: #1e2a44;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #a78bfa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brahim Halali · AI & Data Analysis</title>
+<meta name="description" content="Brahim Halali, AI & Data Analysis student in Casablanca. Computer vision with YOLOv8, data analysis with Python and SQL.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F3F4F1'/><rect x='3' y='3' width='58' height='58' fill='none' stroke='%231B3A8C' stroke-width='4'/><text x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%231B3A8C'>BH</text></svg>">
+<link rel="preload" href="assets/fonts/marcellus-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/marcellus-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/marcellus-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/alegreya-sans-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/alegreya-sans-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/alegreya-sans-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/alegreya-sans-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    .logo { font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
-    .logo span { color: var(--accent); }
-    nav ul { display: flex; gap: 24px; list-style: none; }
-    nav ul a { color: var(--muted); font-size: 0.95rem; }
-    nav ul a:hover { color: var(--text); text-decoration: none; }
+:root{
+  --cobalt:#1B3A8C;
+  --cobalt-mid:#2D50A6;
+  --wash:#B9C8EA;
+  --wash-soft:#DCE4F4;
+  --glaze:#F3F4F1;
+  --glaze-deep:#E4E7E6;
+  --mustard:#D4A12A;
+  --t:64px;                /* one tile */
+  --seam:rgba(27,58,140,.13);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Marcellus", "Times New Roman", serif;
+  --body:"Alegreya Sans", "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{
+  font-family:var(--body);font-size:1.125rem;line-height:1.55;color:var(--cobalt);
+  background:var(--glaze);
+  font-variant-numeric:lining-nums tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cobalt);color:var(--glaze)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+html{scrollbar-color:var(--cobalt-mid) var(--glaze-deep)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-    /* Hero */
-    .hero { padding: 110px 0 90px; }
-    .hero .tag { color: var(--accent); font-weight: 600; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
-    .hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.1; margin: 12px 0 18px; }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 640px; }
-    .hero .meta { margin-top: 14px; color: var(--muted); font-size: 0.95rem; }
-    .btns { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 12px 22px; border-radius: 10px;
-      font-weight: 600; font-size: 0.95rem; transition: transform 0.15s, background 0.15s;
-    }
-    .btn:hover { transform: translateY(-2px); text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #0b1120; }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
-    .btn-ghost:hover { background: var(--surface); }
+/* ---------- the tiled wall: grout seams on a whole-tile unit ---------- */
+.hall{
+  display:grid;grid-template-columns:calc(var(--t)*4) 1fr;min-height:100vh;
+  background-image:
+    linear-gradient(var(--seam) 1px,transparent 1px),
+    linear-gradient(90deg,var(--seam) 1px,transparent 1px);
+  background-size:var(--t) var(--t);
+}
 
-    /* Sections */
-    section { padding: 70px 0; }
-    h2 { font-size: 1.8rem; margin-bottom: 28px; }
-    h2::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 10px; background: var(--accent); border-radius: 2px; }
-    .about p { color: var(--muted); font-size: 1.05rem; max-width: 760px; margin-bottom: 14px; }
+/* ---------- scrolled border: drawn rosette frieze ---------- */
+.frieze{height:var(--t);display:block;width:100%;border-block:2px solid var(--cobalt);animation:kiln 1.8s var(--ease) both;transition:filter .5s var(--ease)}
+.frieze:hover{filter:saturate(1.6) brightness(.95)}
+@keyframes kiln{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .card h3 { font-size: 1.05rem; margin-bottom: 14px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { font-size: 0.85rem; padding: 5px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.1); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.25); }
+/* ---------- framed tile (panel) ---------- */
+.panel{
+  position:relative;background:var(--glaze);
+  border:2px solid var(--cobalt);
+  box-shadow:0 0 0 6px var(--glaze),0 0 0 8px var(--cobalt);
+  transition:background-color .6s var(--ease),filter .6s var(--ease),opacity .6s var(--ease),box-shadow .6s var(--ease);
+}
+.panel::before{ /* inner fillet */
+  content:"";position:absolute;inset:8px;border:1px solid var(--wash);pointer-events:none;transition:border-color .6s var(--ease)
+}
+/* signature: the touched panel glazes, its neighbours fade to white glaze */
+.wall:has(.panel:hover) .panel:not(:hover){opacity:.72;filter:saturate(.55)}
+.panel:hover{background:var(--wash-soft)}
+.panel:hover::before{border-color:var(--cobalt-mid)}
+.corner{position:absolute;width:26px;height:26px;color:var(--cobalt);transition:transform .7s var(--ease),color .4s}
+.corner.tl{top:-4px;left:-4px}.corner.tr{top:-4px;right:-4px;transform:scaleX(-1)}
+.corner.bl{bottom:-4px;left:-4px;transform:scaleY(-1)}.corner.br{bottom:-4px;right:-4px;transform:scale(-1)}
+.panel:hover .corner{color:var(--mustard)}
+.panel:hover .corner.tl{transform:rotate(-8deg) scale(1.15)}
+.panel:hover .corner.tr{transform:scaleX(-1) rotate(-8deg) scale(1.15)}
+.panel:hover .corner.bl{transform:scaleY(-1) rotate(-8deg) scale(1.15)}
+.panel:hover .corner.br{transform:scale(-1) rotate(-8deg) scale(1.15)}
 
-    /* Projects */
-    .featured { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; overflow: hidden; padding: 0; margin-bottom: 22px; }
-    .featured img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; max-height: 420px; }
-    .featured .body { padding: 30px; }
-    .label { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
-    .project h3 { font-size: 1.3rem; margin-bottom: 10px; }
-    .project p { color: var(--muted); margin-bottom: 14px; }
-    .project ul { color: var(--muted); padding-left: 18px; margin-bottom: 16px; }
-    .project li { margin-bottom: 4px; }
-    .stats { display: flex; gap: 22px; margin: 6px 0 18px; flex-wrap: wrap; }
-    .stat b { display: block; font-size: 1.5rem; color: var(--text); }
-    .stat span { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .project .icon { font-size: 1.8rem; margin-bottom: 10px; }
+/* ---------- cartouche: mustard lives only here, inside the frame ---------- */
+.cartouche{
+  position:relative;display:inline-grid;place-items:center;text-align:center;
+  padding:18px 34px;border:2px solid var(--cobalt);
+  box-shadow:inset 0 0 0 5px var(--glaze),inset 0 0 0 7px var(--mustard);
+  border-radius:28px / 50%;
+  transition:box-shadow .5s var(--ease);
+}
+.cartouche:hover{box-shadow:inset 0 0 0 5px var(--glaze),inset 0 0 0 9px var(--mustard)}
 
-    /* Education */
-    .timeline { border-left: 2px solid var(--border); padding-left: 26px; }
-    .tl-item { position: relative; margin-bottom: 28px; }
-    .tl-item::before { content: ""; position: absolute; left: -33px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .tl-item h3 { font-size: 1.1rem; }
-    .tl-item .when { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
-    .tl-item p { color: var(--muted); }
-    .langs { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+h1,h2,h3,.caps{font-family:var(--display);font-weight:400;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.2vw,2.75rem)}
+h3{font-size:1.45rem}
+p{max-width:65ch;text-wrap:pretty}
 
-    /* Contact */
-    .contact { text-align: center; }
-    .contact h2::after { margin-left: auto; margin-right: auto; }
-    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
-    .contact .btns { justify-content: center; }
-    footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+/* ---------- framed tile buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:1rem;
+  text-decoration:none;padding:14px 22px;border:2px solid var(--cobalt);
+  box-shadow:inset 0 0 0 3px var(--glaze),inset 0 0 0 4px var(--cobalt);
+  background:var(--glaze);color:var(--cobalt);border-radius:10px;
+  transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease);
+}
+.btn svg{width:18px;height:18px;transition:transform .45s var(--ease)}
+.btn:hover,.btn:focus-visible{background:var(--cobalt);color:var(--glaze);box-shadow:inset 0 0 0 3px var(--cobalt),inset 0 0 0 4px var(--glaze);transform:translateY(-2px)}
+.btn:hover svg,.btn:focus-visible svg{transform:translateX(5px)}
+.btn.solid{background:var(--cobalt);color:var(--glaze);box-shadow:inset 0 0 0 3px var(--cobalt),inset 0 0 0 4px var(--glaze)}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--cobalt-mid);box-shadow:inset 0 0 0 3px var(--cobalt-mid),inset 0 0 0 4px var(--glaze)}
 
-    @media (max-width: 760px) {
-      nav ul { display: none; }
-      .featured { grid-template-columns: 1fr; }
-      .featured img { max-height: 300px; }
-      .hero { padding: 70px 0 60px; }
-    }
-  </style>
+.link{text-decoration:underline;text-decoration-color:var(--wash);text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .3s,text-underline-offset .3s}
+.link:hover{text-decoration-color:var(--cobalt);text-underline-offset:3px}
+
+/* ---------- left rail ---------- */
+.rail{
+  position:sticky;top:0;height:100vh;padding:calc(var(--t)*.5) calc(var(--t)*.375);
+  display:flex;flex-direction:column;gap:28px;border-right:2px solid var(--cobalt);
+  background:var(--glaze);
+}
+.rail .mono{align-self:center;padding:12px 26px}
+.rail .mono b{font-family:var(--display);font-weight:400;font-size:2.6rem;letter-spacing:.02em;line-height:1}
+.rail .who{text-align:center;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:.95rem;line-height:1.3}
+.nav{display:grid;gap:12px;list-style:none}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;
+  border:2px solid var(--cobalt);border-radius:8px;
+  box-shadow:inset 0 0 0 3px var(--glaze),inset 0 0 0 4px var(--cobalt);
+  transition:background-color .3s var(--ease),color .3s var(--ease),padding .4s var(--ease),box-shadow .3s;
+}
+.nav a svg{width:18px;height:18px;flex:none}
+.nav a .chev{margin-left:auto;transition:transform .4s var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{background:var(--cobalt);color:var(--glaze);box-shadow:inset 0 0 0 3px var(--cobalt),inset 0 0 0 4px var(--glaze);padding-left:20px}
+.nav a:hover .chev{transform:translateX(4px)}
+.now{margin-top:auto;padding:16px 16px 14px;border:2px solid var(--cobalt);border-radius:10px;
+  box-shadow:inset 0 0 0 4px var(--glaze),inset 0 0 0 6px var(--mustard)}
+.now h2{font-size:.95rem;letter-spacing:.12em;text-align:center;margin-bottom:10px}
+.now dl{display:grid;gap:8px;font-size:.95rem;line-height:1.25}
+.now dt{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--cobalt-mid)}
+.now dd{transition:transform .35s var(--ease)}
+.now div:hover dd{transform:translateX(4px)}
+
+/* ---------- wall ---------- */
+.wall{padding:calc(var(--t)*.5) calc(var(--t)*.5) 0;min-width:0}
+section{padding:calc(var(--t)*.75) 0 calc(var(--t)*.5)}
+section > h2{margin-bottom:calc(var(--t)*.5);display:flex;align-items:center;gap:18px}
+section > h2::after{content:"";flex:1;height:2px;background:var(--cobalt);box-shadow:0 5px 0 -0px var(--wash)}
+
+/* first viewport */
+.hello{display:grid;grid-template-columns:1.15fr 1fr;gap:calc(var(--t)*.5);padding-top:0;min-height:calc(100vh - var(--t)*1.75)}
+.hello .intro{padding:calc(var(--t)*.75);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hello .cartouche{padding:28px 48px;align-self:flex-start}
+.hello h1{font-size:clamp(2.8rem,5.6vw,5.4rem);letter-spacing:.03em}
+.hello .role{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:clamp(1rem,1.4vw,1.2rem);margin-top:12px;color:var(--cobalt-mid)}
+.hello .lede{font-size:1.3rem;line-height:1.5}
+.actions{display:flex;gap:16px;flex-wrap:wrap}
+
+/* glazed photograph: the real demo frame fired in cobalt, true colour on touch */
+.glazed{position:relative;overflow:hidden;background:var(--cobalt);isolation:isolate}
+.glazed img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.15) brightness(1.08);mix-blend-mode:screen;opacity:.92;transition:filter .9s var(--ease),mix-blend-mode .9s,opacity .9s var(--ease),transform 1.4s var(--ease)}
+.glazed::after{ /* grout seams run straight through the scene */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(243,244,241,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(243,244,241,.55) 1px,transparent 1px);
+  background-size:var(--t) var(--t);transition:opacity .9s var(--ease)
+}
+.glazed:hover img,.glazed:focus-within img{filter:none;mix-blend-mode:normal;opacity:1;transform:scale(1.03)}
+.glazed:hover::after{opacity:.25}
+.photo-panel{display:grid;grid-template-rows:1fr auto}
+.photo-panel .glazed{margin:16px 16px 0;min-height:320px}
+.plaque{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 26px 22px;flex-wrap:wrap}
+.plaque .caps{font-size:1.05rem;letter-spacing:.1em}
+.plaque small{display:block;font-size:.88rem;color:var(--cobalt-mid);margin-top:4px}
+.big-figure{font-family:var(--display);font-size:3.2rem;line-height:1}
+.big-figure sup{font-size:.45em;vertical-align:.9em;margin-left:2px}
+
+/* route: panels walked in order */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--t)*.5)}
+.stop{padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px;min-height:calc(var(--t)*4)}
+.stop .when{font-family:var(--display);letter-spacing:.08em;font-size:1rem;color:var(--cobalt-mid)}
+.stop svg.motif{width:56px;height:56px;color:var(--cobalt);transition:transform .9s var(--ease)}
+.stop:hover svg.motif{transform:rotate(45deg)}
+.stop p{font-size:1.05rem}
+.stop.awaiting{background:#fff;border-style:dashed;box-shadow:0 0 0 6px var(--glaze),0 0 0 8px var(--wash)}
+.stop.awaiting::before{border-style:dashed}
+.stop.awaiting:hover{background:var(--glaze);box-shadow:0 0 0 6px var(--glaze),0 0 0 8px var(--cobalt)}
+
+/* the work */
+.feature{display:grid;grid-template-columns:1fr}
+.feature .glazed{margin:16px 16px 0;aspect-ratio:2/1}
+.feature .glazed img{object-fit:contain}
+.feature .body{padding:32px 40px 36px;display:grid;grid-template-columns:1.1fr 1fr;column-gap:48px;row-gap:18px;align-items:start}
+.feature .body > .figures{grid-column:2;grid-row:1 / span 5}
+.feature .body > *:not(.figures){grid-column:1}
+.figures{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid var(--cobalt)}
+.figures div{padding:14px 16px;border:1px solid var(--wash);transition:background-color .35s var(--ease),color .35s var(--ease)}
+.figures div:hover{background:var(--cobalt);color:var(--glaze)}
+.figures div:hover span{color:var(--wash)}
+.figures b{font-family:var(--display);font-weight:400;font-size:2rem;display:block;line-height:1.1}
+.figures span{font-size:.9rem;color:var(--cobalt-mid);transition:color .35s}
+.facts{list-style:none;display:grid;gap:8px}
+.facts li{display:flex;gap:12px;align-items:baseline}
+.facts li::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg) translateY(-2px);border:2px solid var(--cobalt);transition:background-color .3s}
+.facts li:hover::before{background:var(--cobalt)}
+.fineprint{font-size:.9rem;color:var(--cobalt-mid)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--t)*.5);margin-top:calc(var(--t)*.5)}
+.pair .stop{min-height:0}
+
+/* skills as a tiled field */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--t)*.5)}
+.skills .panel{padding:26px 24px 24px}
+.skills h3{font-size:1.1rem;letter-spacing:.1em;margin-bottom:16px;text-align:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--cobalt)}
+.tiles li{list-style:none;aspect-ratio:1.6;display:grid;place-items:center;text-align:center;padding:6px;font-size:.98rem;line-height:1.15;border:1px solid var(--wash);transition:background-color .35s var(--ease),color .35s var(--ease),transform .5s var(--ease)}
+.tiles li:hover{background:var(--cobalt);color:var(--glaze);transform:scale(1.06);position:relative;z-index:1;box-shadow:0 6px 14px -6px rgba(27,58,140,.5)}
+
+/* closing panel */
+.close{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:calc(var(--t)*.75);gap:calc(var(--t)*.5)}
+.close .cartouche{padding:22px 40px}
+.close h2{font-size:clamp(2rem,3.6vw,3rem)}
+.contact-list{list-style:none;display:grid;gap:14px}
+.contact-list .btn{width:100%;justify-content:space-between}
+.contact-list .btn span{min-width:0;text-transform:none;letter-spacing:.02em;font-size:1.05rem}
+.close > *{min-width:0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 28px;font-size:.92rem;color:var(--cobalt-mid)}
+
+/* reveal: content visible by default, glazed in when JS runs */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- smaller screens: panels recompose by whole tiles ---------- */
+@media (max-width:1180px){
+  .skills{grid-template-columns:1fr 1fr}
+  .route{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  :root{--t:48px}
+  .hall{grid-template-columns:minmax(0,1fr)}
+  .rail nav{min-width:0;margin-left:auto}
+  .rail{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:2px solid var(--cobalt)}
+  .rail .mono{padding:6px 14px}
+  .rail .mono b{font-size:1.4rem}
+  .rail .who,.now{display:none}
+  .nav{display:flex;gap:8px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+  .nav a{padding:8px 10px;font-size:.8rem}
+  .nav a .chev,.nav a svg:first-child{display:none}
+  .nav a:hover,.nav a[aria-current="true"]{padding-left:10px}
+  .hello,.feature,.close,.pair{grid-template-columns:1fr}
+  .hello{min-height:0}
+  .hello .intro{padding:36px 26px}
+  .hello .cartouche{padding:20px 26px}
+  .photo-panel .glazed{min-height:260px}
+  .feature .body{padding:24px 26px 30px;grid-template-columns:1fr}
+  .feature .body > .figures,.feature .body > *:not(.figures){grid-column:1;grid-row:auto}
+  .close{padding:36px 26px}
+}
+@media (max-width:620px){
+  .route,.skills{grid-template-columns:1fr}
+  .wall{padding:24px 18px 0}
+  .actions .btn{flex:1;justify-content:center;white-space:nowrap;padding:13px 12px;letter-spacing:.05em;font-size:.92rem}
+  .big-figure{font-size:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- eight-petal rosette, the hall's tile motif -->
+    <symbol id="rosette" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="32" cy="32" r="6"/>
+        <path d="M32 6c6 8 6 14 0 20-6-6-6-12 0-20zM32 58c-6-8-6-14 0-20 6 6 6 12 0 20zM6 32c8-6 14-6 20 0-6 6-12 6-20 0zM58 32c-8 6-14 6-20 0 6-6 12-6 20 0z"/>
+        <path d="M13.6 13.6c9.5 1.6 13.6 5.7 13.4 13.4-7.7.2-11.8-3.9-13.4-13.4zM50.4 50.4c-9.5-1.6-13.6-5.7-13.4-13.4 7.7-.2 11.8 3.9 13.4 13.4zM50.4 13.6c-1.6 9.5-5.7 13.6-13.4 13.4-.2-7.7 3.9-11.8 13.4-13.4zM13.6 50.4c1.6-9.5 5.7-13.6 13.4-13.4.2 7.7-3.9 11.8-13.4 13.4z"/>
+      </g>
+    </symbol>
+    <!-- one border tile; quarter circles meet across seams like real azulejo -->
+    <pattern id="band" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#F3F4F1"/>
+      <path d="M.5 .5h63v63H.5z" fill="none" stroke="#B9C8EA"/>
+      <g fill="#B9C8EA" stroke="#1B3A8C" stroke-width="1.6">
+        <path d="M0 0H14A14 14 0 0 1 0 14Z"/><path d="M64 0H50A14 14 0 0 0 64 14Z"/><path d="M0 64V50A14 14 0 0 1 14 64Z"/><path d="M64 64H50A14 14 0 0 1 64 50Z"/>
+      </g>
+      <circle cx="32" cy="32" r="13" fill="#DCE4F4"/>
+      <use href="#rosette" x="9" y="9" width="46" height="46" style="color:#1B3A8C"/>
+    </pattern>
+    <symbol id="corner" viewBox="0 0 26 26"><path d="M2 24V8a6 6 0 0 1 6-6h16M2 14c5 0 7-2 7-7M7 24v-4M24 7h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="9" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
 
-  <nav>
-    <div class="container">
-      <a href="#" class="logo">Brahim<span>.</span></a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
+<div class="hall">
+  <aside class="rail" aria-label="Site">
+    <a class="cartouche mono" href="#hello" aria-label="Brahim Halali, back to top"><b>BH</b></a>
+    <p class="who">Brahim Halali<br>Casablanca</p>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#route"><svg aria-hidden="true"><use href="#route"/></svg>Story<svg class="chev" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="#work"><svg aria-hidden="true"><use href="#spark"/></svg>Work<svg class="chev" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="#skills"><svg aria-hidden="true"><use href="#grid"/></svg>Skills<svg class="chev" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Contact<svg class="chev" aria-hidden="true"><use href="#arrow"/></svg></a></li>
       </ul>
+    </nav>
+    <div class="now">
+      <h2>Right now</h2>
+      <dl>
+        <div><dt>Studying</dt><dd>AI &amp; Data Analysis, CMC Casablanca-Settat</dd></div>
+        <div><dt>Building</dt><dd>Real-time traffic detection</dd></div>
+        <div><dt>Looking for</dt><dd>An internship in data or AI</dd></div>
+      </dl>
     </div>
-  </nav>
+  </aside>
 
-  <header class="hero">
-    <div class="container">
-      <div class="tag">AI & Data Analysis Student</div>
-      <h1>Hi, I'm <span class="grad">Brahim Halali</span>.<br>I turn data into decisions.</h1>
-      <p>I clean, analyze and model data with Python and SQL, and I build real-time computer vision systems with YOLO.</p>
-      <div class="meta">📍 Casablanca, Morocco · 🎓 CMC Casablanca-Settat</div>
-      <div class="btns">
-        <a class="btn btn-primary" href="#projects">View my projects</a>
-        <a class="btn btn-ghost" href="https://github.com/darkoon7" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="mailto:brahimoxhalali@gmail.com">Contact me</a>
-      </div>
-    </div>
-  </header>
-
-  <section id="about" class="about">
-    <div class="container">
-      <h2>About me</h2>
-      <p>I'm a proactive AI and data analysis student with skills in Python, SQL, statistical modeling and data visualization. I turn raw data into structured insights through rigorous cleaning, analysis and predictive modeling workflows.</p>
-      <p>I'm especially interested in computer vision. I've trained custom YOLO models for traffic management and automatic waste sorting, and I'm looking for an opportunity to apply my analytical problem-solving skills to real business challenges.</p>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="container">
-      <h2>Skills</h2>
-      <div class="skills-grid">
-        <div class="card">
-          <h3>📊 Data Analysis</h3>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
-            <span class="chip">Data Cleaning</span><span class="chip">EDA</span><span class="chip">Statistical Modeling</span>
-          </div>
+  <main class="wall" id="top">
+    <svg class="frieze" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#band)"/></svg>
+    <section class="hello" id="hello" aria-label="Introduction">
+      <div class="panel intro">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+        <div class="cartouche">
+          <h1>Brahim<br>Halali</h1>
+          <p class="role">AI &amp; Data Analysis · Casablanca</p>
         </div>
-        <div class="card">
-          <h3>🤖 Machine Learning & CV</h3>
-          <div class="chips">
-            <span class="chip">Scikit-learn</span><span class="chip">YOLOv8</span><span class="chip">PyTorch</span>
-            <span class="chip">OpenCV</span><span class="chip">Decision Trees</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🗄️ Data & BI</h3>
-          <div class="chips">
-            <span class="chip">SQL</span><span class="chip">Relational Databases</span><span class="chip">Power BI</span>
-            <span class="chip">Tableau</span><span class="chip">Advanced Excel</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>📈 Visualization & Tools</h3>
-          <div class="chips">
-            <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Jupyter</span>
-            <span class="chip">FastAPI</span><span class="chip">Git & GitHub</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <h2>Projects</h2>
-
-      <div class="card featured project">
-        <img src="assets/traffic-demo.jpg" alt="Traffic detection demo with traffic light overlay">
-        <div class="body">
-          <div class="label">Featured · Computer Vision</div>
-          <h3>Smart Traffic Management System</h3>
-          <p>An intelligent urban traffic system that detects vehicle types with a custom-trained YOLOv8 model and adapts traffic-light timing to reduce congestion at red lights.</p>
-          <div class="stats">
-            <div class="stat"><b>95.1%</b><span>mAP50</span></div>
-            <div class="stat"><b>93.1%</b><span>Precision</span></div>
-            <div class="stat"><b>92.0%</b><span>Recall</span></div>
-          </div>
-          <ul>
-            <li>FastAPI backend with REST + WebSocket live inference</li>
-            <li>Works on images, video and webcam streams</li>
-          </ul>
-          <div class="chips" style="margin-bottom:18px">
-            <span class="chip">YOLOv8</span><span class="chip">PyTorch</span><span class="chip">OpenCV</span><span class="chip">FastAPI</span>
-          </div>
-          <a class="btn btn-ghost" href="https://github.com/darkoon7/traffic-detection-yolov8" target="_blank" rel="noopener">View on GitHub →</a>
+        <p class="lede">I'm a student who ships working AI. I clean and model data with Python and SQL, and I train computer-vision models that run in real time, like a traffic system that times its own lights.</p>
+        <div class="actions">
+          <a class="btn solid" href="mailto:brahimoxhalali@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
+          <a class="btn" href="#work">See the work<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
 
-      <div class="projects-grid">
-        <div class="card project">
-          <div class="icon">♻️</div>
-          <div class="label">Computer Vision · IoT</div>
-          <h3>Smart Bin: Waste Sorting System</h3>
-          <p>A smart bin that sorts waste automatically.</p>
-          <ul>
-            <li>Detects and classifies waste types with YOLO</li>
-            <li>Drives a motor that routes each item to its dedicated compartment</li>
-          </ul>
-          <div class="chips"><span class="chip">YOLO</span><span class="chip">Python</span><span class="chip">IoT</span></div>
-        </div>
-        <div class="card project">
-          <div class="icon">⚙️</div>
-          <div class="label">Data · Machine Learning</div>
-          <h3>Automation & Machine Learning</h3>
-          <p>End-to-end automation of data processing workflows.</p>
-          <ul>
-            <li>Fully automated data cleaning and preprocessing pipelines</li>
-            <li>Comparative analysis that recommends the best-performing decision-tree model for the data's structure</li>
-          </ul>
-          <div class="chips"><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Automation</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <figure class="panel photo-panel">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+        <a class="glazed" href="#work" aria-label="Smart traffic project: details below">
+          <img src="assets/traffic-demo.jpg" alt="Street photo with a bus boxed by the detector, and an overlay reading Vehicles 1, Light RED, Timer 5 seconds" width="810" height="1080">
+        </a>
+        <figcaption class="plaque">
+          <div><span class="caps">Smart traffic system</span><small>Custom model score. Demo frame uses the pretrained YOLOv8s.</small></div>
+          <div class="big-figure"><span data-count="95.1">95.1</span><sup>%</sup> <span class="sr">mAP50</span></div>
+        </figcaption>
+      </figure>
+    </section>
 
-  <section id="education">
-    <div class="container">
-      <h2>Education</h2>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="when">2025 – 2027</div>
-          <h3>Cité des Métiers et des Compétences (CMC) Casablanca-Settat</h3>
-          <p>AI & Data Analysis</p>
-        </div>
-        <div class="tl-item">
-          <div class="when">2024 – 2025</div>
+    <section id="route" aria-labelledby="route-h">
+      <h2 id="route-h">The route so far</h2>
+      <div class="route">
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
           <h3>Groupe Scolaire Valériane</h3>
-          <p>Secondary school</p>
+          <span class="when">2024 – 2025</span>
+          <p>Secondary school, where the habit of taking things apart to see how they work turned into code.</p>
+        </article>
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>CMC Casablanca-Settat</h3>
+          <span class="when">2025 – 2027</span>
+          <p>AI &amp; Data Analysis: Python, SQL, statistics, machine learning and business intelligence.</p>
+        </article>
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Traffic AI: lights that count cars</h3>
+          <p>Trained a YOLOv8s model to 95.1% mAP50 and wired it to traffic-light timing and a live API.</p>
+        </article>
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Smart Bin: a bin that sorts itself</h3>
+          <p>YOLO classifies each piece of waste; a motor routes it to the right compartment.</p>
+        </article>
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Automation: data that cleans itself</h3>
+          <p>Automated cleaning pipelines, then a comparison that picks the best decision-tree model for the data.</p>
+        </article>
+        <article class="panel stop awaiting reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Next: this tile is still blank</h3>
+          <p>It's waiting for an internship in data analysis or AI. If that's your team, <a class="link" href="mailto:brahimoxhalali@gmail.com">let's paint it</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <svg class="frieze" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#band)"/></svg>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">The work</h2>
+      <article class="panel feature reveal">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+        <div class="glazed">
+          <img src="assets/traffic-training.png" alt="Training curves over 50 epochs: losses falling, precision, recall and mAP rising" loading="lazy" width="2400" height="1200">
         </div>
+        <div class="body">
+          <h3>Smart traffic management system</h3>
+          <p>Detects vehicles in real time and gives a crowded junction a longer green: under 5 vehicles gets 10 seconds, 30 or more gets 45.</p>
+          <div class="figures" role="list">
+            <div role="listitem"><b data-count="0.931">0.931</b><span>Precision</span></div>
+            <div role="listitem"><b data-count="0.920">0.920</b><span>Recall</span></div>
+            <div role="listitem"><b data-count="0.951">0.951</b><span>mAP50</span></div>
+            <div role="listitem"><b data-count="0.761">0.761</b><span>mAP50-95</span></div>
+          </div>
+          <ul class="facts">
+            <li>YOLOv8s, 50 epochs at 640 px on a custom 4-class dataset</li>
+            <li>FastAPI backend with REST and a live WebSocket stream</li>
+            <li>Works on images, video files and webcam</li>
+          </ul>
+          <p class="fineprint">Training curves from the 50-epoch run. The demo photo above uses the pretrained YOLOv8s on a sample street image.</p>
+          <div class="actions">
+            <a class="btn solid" href="https://github.com/darkoon7/traffic-detection-yolov8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Read the code</a>
+          </div>
+        </div>
+      </article>
+      <div class="pair">
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Smart Bin: waste sorting</h3>
+          <p>A YOLO model detects and classifies each piece of waste, then drives a motor that sends it to its own compartment.</p>
+          <ul class="facts"><li>YOLO object detection</li><li>Python and motor control</li></ul>
+        </article>
+        <article class="panel stop reveal">
+          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
+          <h3>Automation &amp; machine learning</h3>
+          <p>Fully automated data cleaning and preprocessing, plus a comparative analysis that recommends the best-performing decision-tree model for a dataset's structure.</p>
+          <ul class="facts"><li>Pandas and scikit-learn</li><li>Model comparison and selection</li></ul>
+        </article>
       </div>
-      <h3 style="margin-top:10px">🌍 Languages</h3>
-      <div class="langs">
-        <span class="chip">English</span><span class="chip">French</span><span class="chip">Arabic</span>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">The tools on the wall</h2>
+      <div class="skills">
+        <div class="panel reveal"><h3>Data</h3><ul class="tiles"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Cleaning</li><li>EDA</li><li>Statistics</li></ul></div>
+        <div class="panel reveal"><h3>ML &amp; Vision</h3><ul class="tiles"><li>scikit-learn</li><li>YOLOv8</li><li>PyTorch</li><li>OpenCV</li><li>Decision trees</li><li>FastAPI</li></ul></div>
+        <div class="panel reveal"><h3>Data &amp; BI</h3><ul class="tiles"><li>SQL</li><li>Databases</li><li>Power BI</li><li>Tableau</li><li>Excel</li><li>Matplotlib</li></ul></div>
+        <div class="panel reveal"><h3>Tools</h3><ul class="tiles"><li>Seaborn</li><li>Jupyter</li><li>Git</li><li>GitHub</li><li>Colab</li><li>TypeScript</li></ul></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2>Let's work together</h2>
-      <p>I'm open to internships and opportunities in data analysis, machine learning and computer vision. Feel free to reach out.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="mailto:brahimoxhalali@gmail.com">✉️ brahimoxhalali@gmail.com</a>
-        <a class="btn btn-ghost" href="https://github.com/darkoon7" target="_blank" rel="noopener">GitHub</a>
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="panel close reveal">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+        <div>
+          <div class="cartouche"><h2 id="contact-h">Write to me</h2></div>
+          <p style="margin-top:22px">Open to internships and project work in data analysis, machine learning and computer vision. I answer in English, French or Arabic.</p>
+        </div>
+        <ul class="contact-list">
+          <li><a class="btn solid" href="mailto:brahimoxhalali@gmail.com"><span>brahimoxhalali@<wbr>gmail.com</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a class="btn" href="https://github.com/darkoon7" target="_blank" rel="noopener"><span>github.com/darkoon7</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <div class="container">© 2026 Brahim Halali</div>
-  </footer>
+    <svg class="frieze" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#band)"/></svg>
+    <footer><span>© 2026 Brahim Halali</span><span>Casablanca, Morocco</span></footer>
+  </main>
+</div>
 
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// glaze panels in as they enter
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// figures count up once, keeping their decimals
+const count = el => {
+  const end = parseFloat(el.dataset.count), dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+  const step = t => { const p = Math.min((t - t0) / 1100, 1), v = end * (1 - Math.pow(1 - p, 4)); el.textContent = v.toFixed(dp); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+if (!reduce) {
+  const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); co.unobserve(e.target); } }), { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+}
+// mark the section in view on the rail
+const links = [...document.querySelectorAll('.nav a')];
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['route', 'work', 'skills', 'contact'].forEach(id => so.observe(document.getElementById(id)));
+</script>
 </body>
 </html>

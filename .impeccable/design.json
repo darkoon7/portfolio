@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Brahim Halali Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": { "role": "primary", "displayName": "Cobalt" },
+      "cobalt-mid": { "role": "primary", "displayName": "Cobalt Mid" },
+      "cobalt-wash": { "role": "neutral", "displayName": "Cobalt Wash" },
+      "wash-soft": { "role": "neutral", "displayName": "Wash Soft" },
+      "tin-glaze": { "role": "neutral", "displayName": "Tin Glaze" },
+      "glaze-deep": { "role": "neutral", "displayName": "Glaze Deep" },
+      "mustard": { "role": "tertiary", "displayName": "Mustard" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero cartouche." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings with a ruled line after." },
+      "title": { "displayName": "Title", "purpose": "Panel headings." },
+      "body": { "displayName": "Body", "purpose": "Reading text and metrics." },
+      "label": { "displayName": "Label", "purpose": "Buttons, nav tiles, captions." }
+    },
+    "shadows": [{ "name": "tile-lift", "value": "0 6px 14px -6px rgba(27,58,140,.5)", "purpose": "Hovered skill tile only." }],
+    "motion": [
+      { "name": "ease-glaze", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "All hover and reveal transitions." },
+      { "name": "kiln", "value": "clip-path inset 100% to 0 over 1.8s", "purpose": "Border band revealed left to right on load." }
+    ],
+    "breakpoints": [{ "name": "tablet", "value": "920px" }, { "name": "phone", "value": "620px" }]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Main action, e.g. Email me.",
+      "html": "<a class=\"ds-btn ds-solid\" href=\"#\">Email me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.08em;padding:14px 22px;border:2px solid #1B3A8C;border-radius:10px;text-decoration:none;transition:background-color .35s,transform .35s}.ds-solid{background:#1B3A8C;color:#F3F4F1;box-shadow:inset 0 0 0 3px #1B3A8C,inset 0 0 0 4px #F3F4F1}.ds-solid:hover,.ds-solid:focus-visible{background:#2D50A6;transform:translateY(-2px)}.ds-btn:focus-visible{outline:3px solid #D4A12A;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary",
+      "description": "Secondary action; inverts to cobalt on hover.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">See the work</a>",
+      "css": ".ds-btn2{display:inline-flex;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.08em;padding:14px 22px;border:2px solid #1B3A8C;border-radius:10px;background:#F3F4F1;color:#1B3A8C;box-shadow:inset 0 0 0 3px #F3F4F1,inset 0 0 0 4px #1B3A8C;text-decoration:none;transition:background-color .35s,color .35s}.ds-btn2:hover,.ds-btn2:focus-visible{background:#1B3A8C;color:#F3F4F1}"
+    },
+    {
+      "name": "Panel", "kind": "card", "refersTo": "panel",
+      "description": "Framed tile; glazes on hover.",
+      "html": "<article class=\"ds-panel\"><h3>Panel</h3><p>Text</p></article>",
+      "css": ".ds-panel{position:relative;padding:30px;background:#F3F4F1;color:#1B3A8C;border:2px solid #1B3A8C;box-shadow:0 0 0 6px #F3F4F1,0 0 0 8px #1B3A8C;transition:background-color .6s}.ds-panel:hover{background:#DCE4F4}"
+    },
+    {
+      "name": "Cartouche", "kind": "custom",
+      "description": "Name and closing heading frame with mustard inner ring.",
+      "html": "<div class=\"ds-cart\">Write to me</div>",
+      "css": ".ds-cart{display:inline-block;padding:18px 34px;font-family:Marcellus,serif;text-transform:uppercase;color:#1B3A8C;border:2px solid #1B3A8C;border-radius:28px/50%;box-shadow:inset 0 0 0 5px #F3F4F1,inset 0 0 0 7px #D4A12A}"
+    },
+    {
+      "name": "Nav Tile", "kind": "nav",
+      "description": "Rail navigation item; inverts and indents on hover or when current.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Work</a>",
+      "css": ".ds-nav{display:flex;padding:10px 14px;font-family:Marcellus,serif;text-transform:uppercase;letter-spacing:.08em;color:#1B3A8C;border:2px solid #1B3A8C;border-radius:8px;text-decoration:none;transition:background-color .3s,padding .4s}.ds-nav:hover,.ds-nav:focus-visible{background:#1B3A8C;color:#F3F4F1;padding-left:20px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tiled Station Hall",
+    "overview": "The page is a wall of tin-glazed tiles. Brahim's story is told as framed narrative panels you walk past in order, separated by repeating azulejo border bands, with captions set in roman capitals inside cartouches. Cobalt does all the work on a cool glaze white; nothing is black. Anti-references: the dark neon developer portfolio and the white résumé template.",
+    "keyCharacteristics": ["Cobalt on cool tin glaze", "Whole-tile grid with grout seams", "Framed panels that glaze on hover", "Roman-capital cartouches"],
+    "rules": [
+      { "name": "The Mustard Frame Rule", "body": "Mustard never fills an area or sets text; it lives only as a ring inside a frame or a focus outline.", "section": "colors" },
+      { "name": "The No Black Rule", "body": "Cobalt is the darkest value on the page. Photography is fired into cobalt (grayscale, screen-blended on cobalt) and shows true colour only on hover.", "section": "colors" }
+    ],
+    "dos": ["Do keep every surface in cobalt and glaze, with mustard only inside frames.", "Do snap new sections to whole tiles and separate major sections with the border band.", "Do label demonstration material honestly (the demo photo uses the pretrained model)."],
+    "donts": ["Don't put labels or eyebrows above headings; dates and meta go below.", "Don't introduce black, gradients, glass, or a second accent colour.", "Don't draw fake painted scenes in SVG; real painted tile art would need raster assets."]
+  }
+}
