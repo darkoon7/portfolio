@@ -191,6 +191,13 @@ section > h2::after{content:"";flex:1;height:2px;background:var(--cobalt);box-sh
 .feature{display:grid;grid-template-columns:1fr}
 .feature .glazed{margin:16px 16px 0;aspect-ratio:2/1}
 .feature .glazed img{object-fit:contain}
+.feature .glazed video{display:block;width:100%;height:100%;object-fit:contain}
+.glazed:has(video)::after{display:none} /* grout lines would cover the film */
+.feature.portrait{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.feature.portrait .glazed{aspect-ratio:9/16;margin:16px 0 16px 16px}
+.feature.portrait .body{grid-template-columns:1fr}
+.feature.portrait .body > .figures{grid-column:1;grid-row:auto;grid-template-columns:repeat(4,1fr)}
+.feature + .feature{margin-top:calc(var(--t)*.5)}
 .feature .body{padding:32px 40px 36px;display:grid;grid-template-columns:1.1fr 1fr;column-gap:48px;row-gap:18px;align-items:start}
 .feature .body > .figures{grid-column:2;grid-row:1 / span 5}
 .feature .body > *:not(.figures){grid-column:1}
@@ -207,6 +214,7 @@ section > h2::after{content:"";flex:1;height:2px;background:var(--cobalt);box-sh
 .fineprint{font-size:.9rem;color:var(--cobalt-mid)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--t)*.5);margin-top:calc(var(--t)*.5)}
 .pair .stop{min-height:0}
+.pair:has(> :only-child){grid-template-columns:1fr}
 
 /* skills as a tiled field */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--t)*.5)}
@@ -247,7 +255,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .nav a{padding:8px 10px;font-size:.8rem}
   .nav a .chev,.nav a svg:first-child{display:none}
   .nav a:hover,.nav a[aria-current="true"]{padding-left:10px}
-  .hello,.feature,.close,.pair{grid-template-columns:1fr}
+  .hello,.feature,.feature.portrait,.close,.pair{grid-template-columns:1fr}
+  .feature.portrait .glazed{margin:16px 16px 0;aspect-ratio:auto;height:min(70vh,560px)}
+  .feature.portrait .body > .figures{grid-template-columns:repeat(2,1fr)}
   .hello{min-height:0}
   .hello .intro{padding:36px 26px}
   .hello .cartouche{padding:20px 26px}
@@ -372,7 +382,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
         <article class="panel stop reveal">
           <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
           <h3>Smart Bin: a bin that sorts itself</h3>
-          <p>YOLO classifies each piece of waste; a motor routes it to the right compartment.</p>
+          <p>A camera and a YOLO classifier name each piece of waste; a turning, tilting platform drops it into one of four bins.</p>
         </article>
         <article class="panel stop reveal">
           <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
@@ -416,13 +426,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
           </div>
         </div>
       </article>
+      <article class="panel feature portrait reveal" id="smartwaste">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+        <div class="glazed">
+          <video src="assets/smartwaste-film.mp4" controls muted loop playsinline preload="metadata" aria-label="Film of the SmartWaste AI turn-and-tilt sorting mechanism"></video>
+        </div>
+        <div class="body">
+          <h3>SmartWaste AI: a bin that sorts itself</h3>
+          <p>A camera watches the tray and a YOLO classifier names the waste. The platform turns toward the right bin, then tilts to drop it: plastic, paper and cardboard, metal, or other.</p>
+          <div class="figures" role="list">
+            <div role="listitem"><b data-count="0.864">0.864</b><span>Accuracy</span></div>
+            <div role="listitem"><b data-count="0.864">0.864</b><span>F1 macro</span></div>
+            <div role="listitem"><b data-count="12.7">12.7</b><span>ms per image</span></div>
+            <div role="listitem"><b data-count="4">4</b><span>Bins</span></div>
+          </div>
+          <ul class="facts">
+            <li>YOLO26n classifier on six open waste datasets plus our own tray photos</li>
+            <li>FastAPI backend with a live WebSocket feed, ESP32-CAM camera and ESP32 servos</li>
+            <li>React dashboard, kiosk screen and a three.js digital twin of the machine</li>
+          </ul>
+          <p class="fineprint">Team prototype, code in a private repository. Scores from the 2,018-image test set, timed on CPU. I made the film of the mechanism.</p>
+        </div>
+      </article>
       <div class="pair">
-        <article class="panel stop reveal">
-          <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
-          <h3>Smart Bin: waste sorting</h3>
-          <p>A YOLO model detects and classifies each piece of waste, then drives a motor that sends it to its own compartment.</p>
-          <ul class="facts"><li>YOLO object detection</li><li>Python and motor control</li></ul>
-        </article>
         <article class="panel stop reveal">
           <svg class="motif" aria-hidden="true"><use href="#rosette"/></svg>
           <h3>Automation &amp; machine learning</h3>
