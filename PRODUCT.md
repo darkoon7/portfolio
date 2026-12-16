@@ -41,7 +41,7 @@ Visitors arrive from his GitHub profile (github.com/darkoon7), the CV, or a shar
 ## Evidence on Hand
 
 - Traffic project: repo github.com/darkoon7/traffic-detection-yolov8; metrics precision 0.931, recall 0.920, mAP50 0.951, mAP50-95 0.761 (50 epochs, YOLOv8s, 640px). Images: assets/traffic-demo.jpg (demo uses pretrained YOLOv8s on a sample photo, captioned as such), assets/traffic-training.png.
-- SmartWaste AI (team prototype, private repo MouhcineAkerz/SmartWaste-AI, do not link it): YOLO26n classifier, 0.864 accuracy and F1 macro on 2,018 test images, 12.7 ms/image on CPU, turn-and-tilt platform into 4 bins. Visual: the user's own film, assets/smartwaste-film.mp4.
+- SmartWaste AI (team prototype with Mouhcine Akerz, who agreed to publish; public copy github.com/darkoon7/SmartWaste-AI with full history): YOLO26n classifier, 0.864 accuracy and F1 macro on 2,018 test images, 12.7 ms/image on CPU, turn-and-tilt platform into 4 bins. Visual: the user's own film, assets/smartwaste-film.mp4.
 - Automation & ML (data-cleaning pipelines, decision-tree model comparison): described in CV only, no public repo or images. Do not link or fabricate visuals for them.
 - Education: CMC Casablanca-Settat 2025–2027; Groupe Scolaire Valériane 2024–2025.
 - No photo, no CV download, no testimonials, no employers. Do not invent any.
