@@ -291,11 +291,11 @@ footer a:hover{color:var(--paper)}
           <span class="tag"><i></i>Computer vision</span>
           <h3 id="t-h">Traffic<br>AI</h3>
           <p>Detects vehicles in real time and gives a crowded junction a longer green: under 5 vehicles gets 10 seconds, 30 or more gets 45.</p>
-          <ul class="facts"><li>YOLOv8s, 50 epochs on a custom 4-class dataset</li><li>FastAPI backend with REST and a live WebSocket stream</li></ul>
+          <ul class="facts"><li>Trained on 10,575 COCO + VisDrone images, so it works on any camera</li><li>FastAPI backend and a React dashboard that runs a 4-way intersection</li></ul>
           <div class="stats">
-            <div><b data-count="95.1">95.1</b><span>% mAP50</span></div>
-            <div><b data-count="93.1">93.1</b><span>% precision</span></div>
-            <div><b data-count="92.0">92.0</b><span>% recall</span></div>
+            <div><b data-count="76">76</b><span>% above YOLOv8s</span></div>
+            <div><b data-count="0.539">0.539</b><span>mAP50</span></div>
+            <div><b data-count="32">32</b><span>tests passing</span></div>
           </div>
           <a class="btn" href="https://github.com/darkoon7/traffic-detection-yolov8" target="_blank" rel="noopener" data-cursor="Code">Read the code<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
@@ -356,7 +356,7 @@ footer a:hover{color:var(--paper)}
     <ol class="steps">
       <li class="step rv"><time>2024 – 2025</time><h3>Groupe Scolaire Valériane</h3><p>Secondary school, where the habit of taking things apart turned into code.</p><span class="n" aria-hidden="true">1</span></li>
       <li class="step rv"><time>2025 – 2027</time><h3>CMC Casablanca-Settat</h3><p>AI &amp; Data Analysis: Python, SQL, statistics, machine learning and business intelligence.</p><span class="n" aria-hidden="true">2</span></li>
-      <li class="step rv"><time>Traffic AI</time><h3>Lights that count cars</h3><p>A YOLOv8s model at 95.1% mAP50, wired to traffic-light timing and a live API.</p><span class="n" aria-hidden="true">3</span></li>
+      <li class="step rv"><time>Traffic AI</time><h3>Lights that count cars</h3><p>A model trained on COCO + VisDrone, 76% above stock YOLOv8s, driving a 4-way intersection.</p><span class="n" aria-hidden="true">3</span></li>
       <li class="step rv"><time>SmartWaste AI</time><h3>A bin that sorts itself</h3><p>A YOLO classifier and a turning, tilting platform that drops waste into one of four bins.</p><span class="n" aria-hidden="true">4</span></li>
     </ol>
     <div class="next rv"><p><strong>Next:</strong> an internship in data analysis or AI. If that's your team, let's write chapter five together.</p><a href="mailto:brahimoxhalali@gmail.com" data-cursor="Write">Start the conversation</a></div>

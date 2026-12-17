@@ -19,7 +19,7 @@ The personal portfolio of Brahim Halali, an AI & Data Analysis student at CMC Ca
 
 ## Positioning
 
-A student who ships working computer-vision systems end to end: custom-trained YOLOv8 model (95.1% mAP50 on his own dataset) wired into adaptive traffic-light logic and a FastAPI + WebSocket backend. Data-analysis grounding (Python, SQL, Pandas, scikit-learn, Power BI) alongside the vision work.
+A student who ships working computer-vision systems end to end: YOLOv8 model trained on 10,575 COCO + VisDrone images (mAP50 0.539, 76% above stock YOLOv8s) wired into adaptive traffic-light logic, a FastAPI + WebSocket backend and a React dashboard with a 4-way intersection. Data-analysis grounding (Python, SQL, Pandas, scikit-learn, Power BI) alongside the vision work.
 
 ## Operating Context
 
@@ -40,7 +40,7 @@ Visitors arrive from his GitHub profile (github.com/darkoon7), the CV, or a shar
 
 ## Evidence on Hand
 
-- Traffic project: repo github.com/darkoon7/traffic-detection-yolov8; metrics precision 0.931, recall 0.920, mAP50 0.951, mAP50-95 0.761 (50 epochs, YOLOv8s, 640px). Images: assets/traffic-demo.jpg (demo uses pretrained YOLOv8s on a sample photo, captioned as such), assets/traffic-training.png.
+- Traffic project: repo github.com/darkoon7/traffic-detection-yolov8; current version "TRAFFIQ": model trained on 10,575 COCO + VisDrone images, 60 epochs on an RTX 5070, mAP50 0.539 / mAP50-95 0.335 vs 0.306 / 0.203 for stock YOLOv8s on 1,425 held-out images; 32 pytest tests. The old 0.951 mAP50 was single-camera only; do not quote it. Images: assets/traffic-demo.jpg (demo uses pretrained YOLOv8s on a sample photo, captioned as such), assets/traffic-training.png.
 - SmartWaste AI (team prototype with Mouhcine Akerz, who agreed to publish; public copy github.com/darkoon7/SmartWaste-AI with full history): YOLO26n classifier, 0.864 accuracy and F1 macro on 2,018 test images, 12.7 ms/image on CPU, turn-and-tilt platform into 4 bins. Visual: the user's own film, assets/smartwaste-film.mp4.
 - Automation & ML (data-cleaning pipelines, decision-tree model comparison): described in CV only, no public repo or images. Do not link or fabricate visuals for them.
 - Education: CMC Casablanca-Settat 2025–2027; Groupe Scolaire Valériane 2024–2025.
