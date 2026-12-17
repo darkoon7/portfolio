@@ -398,10 +398,11 @@ if (reduce) open(); else { intro.addEventListener('click', open); setTimeout(ope
 
 // cursor that grows and names the action on links and media
 const cur = document.getElementById('cursor');
-if (fine && !reduce) {
+if (fine) { // the native cursor is hidden on fine pointers, so this one must always exist; reduced motion only drops the trailing
   let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  const follow = reduce ? 1 : .35;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
-  (function loop() { cx += (x - cx) * .35; cy += (y - cy) * .35; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+  (function loop() { cx += (x - cx) * follow; cy += (y - cy) * follow; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
   // the top bar is left out: its links sit close together and have their own underline, so a growing cursor would pulse between them
   document.querySelectorAll('[data-cursor], main a').forEach(el => {
     el.addEventListener('pointerenter', () => { const label = el.dataset.cursor || ''; cur.querySelector('span').textContent = label; cur.classList.toggle('big', !!label); cur.style.scale = label ? 1 : 2.4; });
